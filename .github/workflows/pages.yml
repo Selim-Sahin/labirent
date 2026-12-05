@@ -35,6 +35,13 @@ jobs:
           mkdir -p _site
           cp build-web/index.html build-web/index.js build-web/index.wasm build-web/favicon.svg build-web/apple-touch-icon.png _site/
 
+      - name: Cloudflare'e yukle
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
